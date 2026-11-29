@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkyBrothers Global</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0e1a;--ink2:#141926;--gold:#c8960c;--gold2:#e8b422;--bg:#f0f4fa;--card:#fff;--tx:#0a0e1a;--gy:#64748b;--bd:#dde6f2;--grn:#10b981;--red:#f43f5e;--goldl:#fffbee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0e1a;--card:#141926;--tx:#eef2fa;--gy:#94a3b8;--bd:#2a3248;--goldl:#2a2410}}
+:root[data-theme="dark"]{--bg:#0a0e1a;--card:#141926;--tx:#eef2fa;--gy:#94a3b8;--bd:#2a3248;--goldl:#2a2410}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+h1,h2,h3,.pf{font-family:'Playfair Display',serif}
+a{color:var(--gold)}
+header{background:var(--ink);position:sticky;top:env(safe-area-inset-top,0px);z-index:50}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap}
+.brand{font-family:'Playfair Display',serif;color:#fff;font-size:22px;font-weight:800;cursor:pointer}.brand span{color:var(--gold2)}
+.links{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.links a{color:#cbd5e1;text-decoration:none;font-size:13px;font-weight:600;padding:7px 11px;border-radius:9px;cursor:pointer}
+.links a.on,.links a:hover{background:var(--gold);color:var(--ink)}
+.chip{background:rgba(255,255,255,.1);color:var(--gold2);border:1px solid rgba(255,255,255,.2);border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.tck{background:var(--ink2);overflow:hidden;white-space:nowrap;padding:5px 0}
+.tki{display:inline-flex;animation:tk 30s linear infinite}
+.tki span{padding:0 18px;font-size:12px;font-weight:700;border-right:1px solid rgba(255,255,255,.1)}
+@keyframes tk{to{transform:translateX(-50%)}}
+main{max-width:1200px;margin:auto;padding:22px 18px 50px}
+.pg{display:none}.pg.on{display:block}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px}
+.dk{background:var(--ink);color:#fff;border-radius:16px;padding:18px;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#0a0e1a,#1e2538);color:#fff;border-radius:20px;padding:28px;margin-bottom:18px}
+.hero .big{font-size:40px;font-weight:800;margin:6px 0}
+.mut{color:var(--gy);font-size:12px}.hero .mut{color:#94a3b8}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 14px;border-radius:20px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font-size:12px;font-weight:700;cursor:pointer}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab.on.gold{background:var(--gold);color:var(--ink)}
+label{display:block;font-size:12px;font-weight:700;color:var(--gy);margin:10px 0 4px}
+input,select{width:100%;padding:11px 13px;border-radius:11px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:14px}
+input:focus,select:focus{outline:2px solid var(--gold)}
+.btn{display:inline-block;width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0e1a;font:inherit;font-weight:700;font-size:14px;cursor:pointer;margin-top:14px}
+.btn.o{background:transparent;border:1.5px solid var(--gold);color:var(--gold)}.btn.sm{width:auto;padding:8px 14px;margin:0;font-size:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px}.dk .row{border-color:rgba(255,255,255,.1)}.row:last-child{border:0}
+.row b{color:var(--gold)}.dk .row b{color:var(--gold2)}
+.up{color:var(--grn)}.dn{color:var(--red)}
+.act{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
+.act button,.q{background:var(--ink);color:var(--gold2);border:0;border-radius:12px;padding:16px 8px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.q{background:var(--card);color:var(--tx);border:1.5px solid var(--bd);text-align:center}.q:hover{border-color:var(--gold)}
+.ad{border-radius:16px;padding:22px;color:#fff;margin-bottom:16px;min-height:110px;transition:.4s}
+.ad b{display:block;font:800 24px 'Playfair Display',serif;color:#ffd700;margin:4px 0}
+.si{display:flex;align-items:center;gap:12px;cursor:pointer}
+.lg{width:42px;height:42px;border-radius:11px;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.tg{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--goldl);color:var(--gold);margin:6px 4px 0 0}
+.md{position:fixed;inset:0;background:rgba(10,14,26,.8);display:none;align-items:center;justify-content:center;z-index:100;padding:16px;overflow:auto}.md.on{display:flex}
+.mb{background:var(--bg);border-radius:20px;padding:22px;width:100%;max-width:440px;max-height:92vh;overflow:auto}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.kp button{padding:14px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:700 20px 'DM Sans';cursor:pointer}
+.dots{display:flex;gap:12px;justify-content:center}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--gy)}.dots i.f{background:var(--gold);border-color:var(--gold)}
+.tog{width:42px;height:23px;border-radius:12px;background:#9fb2c6;border:0;position:relative;cursor:pointer}.tog.on{background:var(--gold)}
+.tog:after{content:'';position:absolute;top:2px;left:2px;width:19px;height:19px;border-radius:50%;background:#fff;transition:.2s}.tog.on:after{left:21px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 22px;border-radius:22px;font-size:13px;font-weight:600;z-index:300;opacity:0;pointer-events:none;transition:.3s;border:1px solid var(--gold)}.toast.on{opacity:1}
+canvas{width:100%;display:block}
+.err{color:var(--red);font-size:12px;margin-top:8px;display:none}
+footer{background:var(--ink);color:#94a3b8;text-align:center;padding:26px 18px;font-size:12px}
+#auth{position:fixed;inset:0;background:linear-gradient(135deg,#0a0e1a,#1e2538);z-index:90;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#auth.on{display:flex}
+#sdm{display:none;padding:0;background:var(--bg);align-items:stretch}#sdm.on{display:block}
+#sdm .mb{max-width:none;max-height:none;min-height:100%;border-radius:0;padding:18px max(18px,4vw)}
+#sdm .mb>*{margin-bottom:14px}
+@media(min-width:801px){#sdm .mb{display:grid;grid-template-columns:1.5fr 1fr;gap:0 18px;align-content:start}#sdm .mb>.si{grid-column:1/-1}#sdm .mb>:nth-child(2){grid-column:1;grid-row:2}#sdm .mb>:nth-child(3){grid-column:1;grid-row:3}#sdm .mb>:nth-child(4){grid-column:1;grid-row:4}#sdm .mb>:nth-child(5){grid-column:2;grid-row:2}#sdm .mb>:nth-child(6){grid-column:2;grid-row:3/span 3}#sdm .mb>:nth-child(7){grid-column:1;grid-row:5}#sdm .mb>:nth-child(8){grid-column:1/-1;grid-row:6}}
+@media(max-width:700px){.hero .big{font-size:30px}}
+</style>
+</head>
+<body>
+
+<div id="auth"><div class="mb" style="max-width:420px">
+  <div style="text-align:center;margin-bottom:14px"><h1 style="font-size:32px">Sky<span style="color:var(--gold)">Brothers</span></h1><div class="mut">Global Precious Assets &amp; Markets</div><div style="margin-top:6px;font-size:16px">🇧🇩 🇮🇳 🇺🇸 🇬🇧 🇦🇪 🇸🇦 🇪🇺 🇸🇬 🇭🇰 🇯🇵</div></div>
+  <div class="tabs"><div class="tab on" id="atl" onclick="authTab('l')">Sign In</div><div class="tab" id="atr" onclick="authTab('r')">Register</div></div>
+  <div id="lf"><label>Mobile / Email</label><input id="lph" placeholder="Your number or email"><label>4-Digit PIN</label><input id="lpin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"><div class="err" id="lerr"></div><button class="btn" onclick="doLogin()">Sign In 🔐</button></div>
+  <div id="rf" style="display:none"><label>Full Name</label><input id="rn"><label>Mobile Number</label><input id="rph" type="tel" placeholder="+880 / +91 / +1 …"><label>Country</label><select id="rc"></select><label>PIN (4 digits)</label><input id="rp1" type="password" inputmode="numeric" maxlength="4"><label>Confirm PIN</label><input id="rp2" type="password" inputmode="numeric" maxlength="4"><div class="err" id="rerr"></div><button class="btn" onclick="doReg()">Create Account 🚀</button></div>
+  <div class="mut" style="text-align:center;margin-top:12px;font-size:10px">Bangladesh Bank Approved • FCA Regulated • SSL Secured • 256-bit Encryption</div>
+</div></div>
+
+<header><div class="nav">
+  <div class="brand" onclick="go('home')">Sky<span>Brothers</span></div>
+  <nav class="links" id="links"></nav>
+  <div class="chip" onclick="openCtry()"><span id="hf">🇧🇩</span> <span id="hc">BD</span> ▾</div>
+  <div class="chip" id="hav" onclick="go('account')">S</div>
+</div>
+<div class="tck"><div class="tki" id="tki"></div></div></header>
+
+<main>
+<!-- HOME -->
+<section class="pg" id="p-home">
+  <div class="hero"><div class="mut">Total Portfolio Value · <span class="up">● Live Markets</span></div>
+    <div class="big pf" id="ptot">$0.00</div>
+    <div class="mut">Invested: <b id="pinv" style="color:var(--gold2)">$0</b> &nbsp; P&amp;L: <b id="ppnl">—</b></div>
+    <div class="grid g4" style="margin-top:16px" id="pfrow"></div></div>
+  <div class="grid g2">
+    <div>
+      <div class="tabs" id="atabs"></div>
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><div><h3 id="an">Gold (22K)</h3><div class="pf" style="font-size:30px;font-weight:800" id="mp">$67.45/g</div><div id="mc" class="up">▲ +1.2% today</div></div>
+        <div id="bal" class="tab" onclick="togBal()" style="padding:18px">Tap Balance</div></div><canvas id="spk" height="70" style="margin-top:12px"></canvas></div>
+      <div class="act"><button onclick="goT('buy')">📥 Buy</button><button onclick="goT('sell')">📤 Sell</button><button onclick="goT('xfr')">🌐 Transfer</button><button onclick="goT('gift')">🎁 Gift</button></div>
+    </div>
+    <div><div class="ad" id="ad"></div>
+      <div class="grid g4"><div class="q" onclick="go('tools','save')">💰<br>Auto Save</div><div class="q" onclick="go('shops')">🏪<br>Find Shops</div><div class="q" onclick="go('markets')">📈<br>Stocks</div><div class="q" onclick="go('forex')">💱<br>Forex</div>
+      <div class="q" onclick="go('tools','chart')">📊<br>Charts</div><div class="q" onclick="go('tools','avg')">🧮<br>Avg Price</div><div class="q" onclick="go('history')">🕐<br>History</div><div class="q" onclick="go('tools','zakat')">☽<br>Zakat</div></div></div>
+  </div>
+  <h2 style="margin:24px 0 12px">Why SkyBrothers?</h2>
+  <div class="grid g3"><div class="card"><h3>🥇 Four Precious Assets</h3><p class="mut">Gold, silver, platinum and diamond from as little as $1.</p></div><div class="card"><h3>🌐 Global Transfer</h3><p class="mut">Send assets to 15+ countries for a flat $2.50 fee.</p></div><div class="card"><h3>📈 250+ Stocks</h3><p class="mut">Trade US, EU, Gulf, Indian and Bangladeshi companies.</p></div></div>
+</section>
+
+<!-- TRADE -->
+<section class="pg" id="p-trade"><h2 style="margin-bottom:12px">Trade &amp; Move Assets</h2>
+  <div class="tabs" id="ttabs"></div><div class="tabs" id="tassets"></div>
+  <div class="grid g2"><div class="card" id="tform"></div><div class="dk" id="tinfo"></div></div></section>
+
+<!-- MARKETS -->
+<section class="pg" id="p-markets"><h2 style="margin-bottom:12px">Global Stocks &amp; Shares</h2>
+  <div class="dk" style="display:flex;justify-content:space-between"><div><div class="mut">Stock Portfolio</div><div class="pf" style="font-size:24px;color:var(--gold2)" id="stkpf">$0.00</div></div><div style="text-align:right"><div class="mut">Today’s P&amp;L</div><b id="stkpnl">—</b></div></div>
+  <div class="tabs" id="stabs"></div><div class="grid g3" id="slist"></div></section>
+
+<!-- FOREX -->
+<section class="pg" id="p-forex"><h2 style="margin-bottom:12px">Forex Converter</h2>
+  <div class="grid g2"><div><div class="dk" id="fxp"></div><div class="card"><label>Amount (USD)</label><input type="number" id="fxa" value="100" oninput="calcFx()"><label>Asset</label><select id="fxs" onchange="calcFx()"></select></div></div><div class="dk" id="fxr"></div></div></section>
+
+<!-- SHOPS -->
+<section class="pg" id="p-shops"><h2>Certified Partner Shops</h2><p class="mut" style="margin:6px 0 12px">Verified shops across Bangladesh, India, UAE, Saudi Arabia, Qatar, Kuwait, UK, USA and Europe.</p>
+  <div class="tabs" id="shf"></div><div class="grid g3" id="shl"></div></section>
+
+<!-- QR -->
+<section class="pg" id="p-qr"><h2 style="margin-bottom:12px">QR Transfer</h2>
+  <div class="grid g2"><div class="card"><div style="background:#000;border-radius:14px;height:240px;overflow:hidden"><video id="cam" autoplay playsinline muted style="width:100%;height:100%;object-fit:cover"></video></div>
+    <div class="mut" id="cst" style="text-align:center;margin-top:8px">Tap to activate camera</div>
+    <div style="display:flex;gap:8px"><button class="btn" id="cbt" onclick="togCam()">📷 Camera</button><button class="btn o" onclick="demoScan()">🔍 Demo</button></div>
+    <div class="dk" id="scr" style="display:none;margin-top:14px"><b id="srp" style="font-size:17px">—</b><div class="mut">Verified Member ✓</div><div style="display:flex;gap:8px"><button class="btn" onclick="qrAct('xfr')">💰 Transfer</button><button class="btn o" onclick="qrAct('gift')">🎁 Gift</button></div><button class="btn o" onclick="saveCt()">💾 Save Contact</button></div></div>
+  <div class="dk" style="text-align:center"><div style="color:var(--gold2);font-weight:700;margin-bottom:10px">My SkyBrothers QR</div><div style="background:#fff;width:190px;height:190px;margin:auto;border:3px solid var(--gold);border-radius:12px;padding:12px"><canvas id="qrc" width="165" height="165" style="width:165px"></canvas></div>
+    <div class="mut" style="margin-top:12px">My Account</div><div id="qrp" style="font-size:18px;font-weight:700;letter-spacing:1.5px">—</div>
+    <div style="display:flex;gap:8px"><button class="btn o" onclick="shareQR()">📤 Share</button><button class="btn o" onclick="copyAcc()">📋 Copy</button></div></div></div><div class="grid g2" id="qx"></div></section>
+
+<!-- TOOLS -->
+<section class="pg" id="p-tools"><h2 style="margin-bottom:12px">Tools</h2><div class="tabs" id="tltabs"></div><div id="tlbody"></div></section>
+
+<!-- HISTORY -->
+<section class="pg" id="p-history"><h2 style="margin-bottom:12px">Transaction History</h2><div id="hl"></div></section>
+
+<!-- ACCOUNT -->
+<section class="pg" id="p-account"><h2 style="margin-bottom:12px">Account &amp; Settings</h2><div class="grid g2" id="acc"></div></section>
+
+<!-- ABOUT -->
+<section class="pg" id="p-about"><h2 style="margin-bottom:12px">About SkyBrothers</h2>
+  <div class="grid g2"><div class="card" style="text-align:center"><h1 style="font-size:32px">Sky<span style="color:var(--gold)">Brothers</span></h1><div class="mut">Version 2.0.0 — Global Edition</div><p class="mut" style="margin-top:12px;line-height:1.8">Gold • Silver • Platinum • Diamond<br>Stocks • Forex • Global Transfer<br>Operating in 15+ Countries</p></div>
+  <div class="dk"><div class="row"><span>Company</span><b>SkyBrothers Global Ltd.</b></div><div class="row"><span>BD License</span><b>BB-2024-SB-0399</b></div><div class="row"><span>UK FCA Ref</span><b>FCA-SB-983421</b></div><div class="row"><span>Website</span><b>skybrothers.global</b></div><div class="row"><span>Helpline</span><b>+880 16247 / Global</b></div></div></div>
+  <div class="card" id="terms"><h3>Terms of Service</h3><p class="mut" style="line-height:1.9;margin-top:8px">1. SkyBrothers is a global digital precious assets platform.<br>2. Keep your PIN confidential. Never share it with anyone.<br>3. All investments carry risk. Prices fluctuate.<br>4. 1% fee on sells. $5.00 for physical delivery.<br>5. Cross-border transfers: $2.50 flat fee.<br>6. Regulated by Bangladesh Bank, FCA (UK), MAS (Singapore).</p></div></section>
+</main>
+<footer>© SkyBrothers Global Ltd. • Bangladesh Bank • FCA • MAS Licensed • <a href="#about">About &amp; Terms</a></footer>
+
+<!-- STOCK DETAIL -->
+<div class="md" id="sdm"><div class="mb">
+  <div class="si"><button class="btn sm o" onclick="document.getElementById('sdm').classList.remove('on')">← Markets</button><div class="lg" id="sdl" style="width:48px;height:48px"></div><div style="flex:1"><h3 id="sdn"></h3><div class="mut" id="sdm2"></div></div><div style="text-align:right"><div class="pf" style="font-size:22px;font-weight:800" id="sdp"></div><b id="sdc"></b></div></div>
+  <canvas id="sdch" height="280" style="margin:12px 0 6px"></canvas><div class="tabs" id="sdper"></div>
+  <div class="dk" id="sdst"></div>
+  <div class="card"><div class="row"><span>Shares Held</span><b id="sdh">0</b></div><div class="row"><span>Avg Buy</span><b id="sda">—</b></div><div class="row"><span>P&amp;L</span><b id="sdpl">—</b></div></div>
+  <div class="card"><div style="display:flex;gap:8px"><div style="flex:1"><label>Currency</label><select id="sdcu" onchange="calcSt()"></select></div><div style="flex:1"><label>Order</label><select><option>Market Order</option><option>Limit Order</option><option>Stop Loss</option></select></div></div>
+    <div class="tabs" style="margin-top:12px"><div class="tab on" id="sdb" onclick="sideSt('buy')">📈 Buy</div><div class="tab" id="sds" onclick="sideSt('sell')">📉 Sell</div></div>
+    <label>Number of Shares</label><input type="number" id="sdq" min="1" oninput="calcSt()">
+    <div class="dk" style="margin-top:12px"><div class="row"><span>Price/share</span><span id="sdpp"></span></div><div class="row"><span>Commission (0.1%)</span><span id="sdcm"></span></div><div class="row"><span>Total</span><b id="sdt"></b></div></div>
+    <label>Payment Method</label><select id="sdpay"><option>Bank Transfer</option><option>bKash</option><option>Nagad</option><option>UPI</option><option>PayPal</option><option>Wise</option><option>Revolut</option><option>Stripe</option><option>Crypto (USDT)</option></select><button class="btn" id="sdbtn" onclick="openPin('stock')">Place Buy Order</button></div>
+  <div class="mut" id="sdab" style="line-height:1.7"></div>
+  <button class="btn o" onclick="document.getElementById('sdm').classList.remove('on')">Close</button>
+</div></div>
+
+<!-- PIN -->
+<div class="md" id="pmod" onclick="if(event.target===this)closePin()"><div class="mb" style="max-width:340px"><h3 id="pt" style="text-align:center">Confirm PIN</h3><div class="mut" style="text-align:center;margin:4px 0 14px">Enter your 4-digit security PIN</div><div class="dots" id="pd"><i></i><i></i><i></i><i></i></div><div class="kp" id="kp"></div></div></div>
+<!-- COUNTRY -->
+<div class="md" id="cmod" onclick="if(event.target===this)this.classList.remove('on')"><div class="mb"><h3 style="margin-bottom:10px">Select Your Country</h3><div id="cl"></div></div></div>
+<div class="md" id="rmod" onclick="if(event.target===this)this.classList.remove('on')"><div class="mb" style="max-width:420px" id="rcb"></div></div>
+<div class="toast" id="tb"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},U=null,CA='gold',TT='buy',P={gold:67.45,silver:.85,plat:31.2,diam:5200},BAL=false,pinV='',pinA='',adI=0,SF='all',SHF='all',tools='save',camS=null,CS=null,side='buy',SPer='1d';
+var AS={gold:{n:'Gold (22K)',u:'g',i:'🥇',c:'#c8960c'},silver:{n:'Silver (.999)',u:'g',i:'🥈',c:'#5a7090'},plat:{n:'Platinum (.950)',u:'g',i:'💎',c:'#8050b0'},diam:{n:'Diamond (GIA)',u:'ct',i:'💠',c:'#22d3ee'}};
+var C={BD:['🇧🇩','Bangladesh','BDT',110],IN:['🇮🇳','India','INR',83.2],US:['🇺🇸','United States','USD',1],GB:['🇬🇧','United Kingdom','GBP',.79],AE:['🇦🇪','UAE','AED',3.67],SA:['🇸🇦','Saudi Arabia','SAR',3.75],EU:['🇪🇺','Europe','EUR',.92],SG:['🇸🇬','Singapore','SGD',1.34],HK:['🇭🇰','Hong Kong','HKD',7.82],JP:['🇯🇵','Japan','JPY',149.5],AU:['🇦🇺','Australia','AUD',1.52],CA:['🇨🇦','Canada','CAD',1.36],QA:['🇶🇦','Qatar','QAR',3.64],KW:['🇰🇼','Kuwait','KWD',.31],BH:['🇧🇭','Bahrain','BHD',.38],MY:['🇲🇾','Malaysia','MYR',4.72],PK:['🇵🇰','Pakistan','PKR',277]};
+var SC={tech:'#6366f1',finance:'#0ea5e9',auto:'#f97316',energy:'#eab308',retail:'#ec4899',bd:'#10b981',me:'#8b5cf6'};
+// [sym,name,sector,country,price,change]
+var ST=[['AAPL','Apple Inc.','tech','us',189.5,1.2],['MSFT','Microsoft Corp.','tech','us',415.2,.8],['AMZN','Amazon.com','retail','us',185.6,2.1],['GOOGL','Alphabet (Google)','tech','us',164.3,.5],['META','Meta Platforms','tech','us',482.1,1.8],['NVDA','NVIDIA Corp.','tech','us',875.4,3.2],['TSLA','Tesla Inc.','auto','us',248.5,-1.4],['ORCL','Oracle','tech','us',121.3,.7],['SAP','SAP SE','tech','eu',178.6,.4],['ASML','ASML Holding','tech','eu',915.2,1.1],['AMD','AMD','tech','us',165.4,2.3],['NFLX','Netflix','tech','us',612.4,1.2],['INFY','Infosys','tech','in',18.4,.6],['TCS','Tata Consultancy','tech','in',42.1,.8],['BABA','Alibaba Group','tech','us',74.3,1.2],['JPM','JPMorgan Chase','finance','us',198.4,.6],['BAC','Bank of America','finance','us',37.8,.4],['GS','Goldman Sachs','finance','us',455.2,.8],['V','Visa Inc.','finance','us',278.6,.5],['MA','Mastercard','finance','us',468.9,.7],['HSBC','HSBC Holdings','finance','gb',40.3,.3],['ICICIBC','ICICI Bank','finance','in',25.4,.8],['HDFCBANK','HDFC Bank','finance','in',17.2,.5],['FAB.AD','First Abu Dhabi Bank','finance','ae',14.2,.4],['QNB','Qatar Natl Bank','finance','qa',18.7,.2],['TM','Toyota Motor','auto','jp',205.4,.6],['BMW.DE','BMW Group','auto','eu',97.8,.3],['F','Ford Motor','auto','us',11.8,-.3],['BA','Boeing Co.','auto','us',178.4,-.8],['TATAMOTORS','Tata Motors','auto','in',10.8,.9],['ARAMCO','Saudi Aramco','energy','sa',8.45,.3],['XOM','ExxonMobil','energy','us',112.4,.5],['SHEL','Shell PLC','energy','gb',31.4,.6],['RELIANCE','Reliance Industries','energy','in',30.4,.8],['SABIC','SABIC Saudi','energy','sa',22.4,.4],['WMT','Walmart','retail','us',168.4,.3],['COST','Costco','retail','us',742.3,.4],['NKE','Nike Inc.','retail','us',98.4,.2],['KO','Coca-Cola','retail','us',60.4,.4],['LVMH','LVMH','retail','eu',724.3,.6],['GRAMEENPHONE','Grameenphone BD','tech','bd',1.18,.4],['SQPHARMA','Square Pharma BD','bd','bd',.85,.6],['DUTCHBANGLA','Dutch Bangla Bank','finance','bd',1.25,.3],['ISLAMIBANK','Islami Bank BD','finance','bd',.95,.2],['BEXIMCO','Beximco Group','bd','bd',.38,1.1],['WALTONBD','Walton Hi-Tech','tech','bd',4.2,.9],['EMAAR','Emaar Properties','me','ae',8.34,.7],['ETISALAT','e& (Etisalat)','me','ae',2.74,.3],['STC','Saudi Telecom','tech','sa',6.42,.3],['OOREDOO','Ooredoo Qatar','me','qa',1.28,.2],['ZAIN','Zain Kuwait','me','kw',.52,.1]];
+var DESC={AAPL:'Designs and markets consumer electronics, software and services including iPhone, Mac, App Store and iCloud.',MSFT:'Develops Windows, Office, the Azure cloud platform and Xbox.',NVDA:'Global leader in GPUs for gaming, AI data centres and automotive.',TSLA:'Designs and sells electric vehicles, energy generation and storage.',ARAMCO:'World’s largest oil producer, majority owned by the Saudi government.',JPM:'Largest US bank by assets, offering investment and private banking.'};
+// [name,addr,country,types,verified,intl,phone,web]
+var SH=[['Dhaka Gold House','Bangabandhu Ave, Dhaka','bd','gs d',1,1,'+880-1711-234567'],['Sonar Bangla Jewellers','Motijheel, Dhaka','bd','gsp',1,0,'+880-1822-345678'],['Royal Diamond Dhaka','Bashundhara City, Dhaka','bd','dpg',1,1,'+880-1933-456789'],['Ctg Gold Centre','Anderkilla, Chattogram','bd','gd',1,0,'+880-1755-678901'],['Sylhet Gem House','Ambarkhana, Sylhet','bd','dsg',0,0,'+880-1866-789012'],['Tanishq Mumbai','Bandra West, Mumbai','in','gdp',1,1,'+91-22-2642-3456','https://tanishq.co.in'],['PC Jeweller Delhi','Connaught Place, Delhi','in','gsd',1,1,'+91-11-2341-5678','https://pcjeweller.com'],['Joyalukkas Hyderabad','Ameerpet, Hyderabad','in','gsd',1,1,'+91-40-2374-5678','https://joyalukkas.com'],['Malabar Gold Bangalore','MG Road, Bangalore','in','gpd',1,1,'+91-80-2558-9012','https://malabargoldanddiamonds.com'],['Dubai Gold Souk','Deira, Dubai','ae','gsd',1,1,'+971-4-226-7788'],['Damas Jewellery Dubai','Dubai Mall, Dubai','ae','gdp',1,1,'+971-4-362-5467','https://damasjewellery.com'],['Joyalukkas Dubai','Karama Centre, Dubai','ae','gd',1,1,'+971-4-396-7654','https://joyalukkas.com'],['KGK Gems Dubai','DIFC, Dubai','ae','dp',1,1,'+971-4-701-2345','https://kgkgroup.com'],['Mouawad Jeddah','Red Sea Mall, Jeddah','sa','gdp',1,1,'+966-12-693-8765','https://mouawad.com'],['Al Zain Jewellery Riyadh','Al Tahlia St, Riyadh','sa','gd',1,1,'+966-11-465-4321'],['Al Fardan Qatar','Villaggio Mall, Doha','qa','gdp',1,1,'+974-4462-1234'],['Joyalukkas Qatar','City Centre Mall, Doha','qa','gd',1,1,'+974-4453-2109','https://joyalukkas.com'],['Malabar Gold Kuwait','Avenues Mall, Kuwait City','kw','gsd',1,1,'+965-2224-5678','https://malabargoldanddiamonds.com'],['Zain Diamonds Kuwait','360 Mall, Kuwait','kw','dp',1,1,'+965-2537-8901'],['Hatton Garden Gems','Hatton Garden, London','gb','dpg',1,1,'+44-20-7405-4321','https://hatton-garden.net'],['De Beers London','New Bond Street, London','gb','dp',1,1,'+44-20-7758-9700','https://debeers.com'],['Tiffany & Co. NYC','5th Avenue, New York','us','dpg',1,1,'+1-212-755-8000','https://tiffany.com'],['Cartier New York','6th Avenue, New York','us','gdp',1,1,'+1-212-446-3400','https://cartier.com'],['Blue Nile Seattle','Seattle WA','us','dgp',1,1,'+1-206-336-7890','https://bluenile.com'],['Bucherer Zürich','Bahnhofstrasse 50, Zürich','eu','gdp',1,1,'+41-44-211-2610','https://bucherer.com'],['Chaumet Paris','Place Vendôme, Paris','eu','gd',1,1,'+33-1-4260-3035','https://chaumet.com'],['Amsterdam Diamond Centre','Rokin 1, Amsterdam','eu','dp',1,1,'+31-20-624-5787','https://amsterdamdiamondcenter.com'],['Lee Hwa Jewellery SG','ION Orchard, Singapore','sg','gdp',1,1,'+65-6238-5050','https://leehwa.com'],['Poh Kong Malaysia','Pavilion KL','sg','gsd',1,1,'+60-3-2148-5678','https://pohkong.com.my']];
+var ADS=[['🥇 FIRST BUY','First investment bonus','5% EXTRA','Code: FIRST5','#0c2040'],['🎁 REFERRAL','Refer a friend worldwide','$10 BONUS','Per successful referral','#3a1a5a'],['🌐 GLOBAL TRANSFER','Send gold worldwide','NO FEES','First 3 transfers free','#006070'],['💎 PLATINUM','Rare metal investment','LIMITED OFFER','Premium grade .950','#5a1a1a'],['📈 STOCKS','250+ global companies','ALL MARKETS','BD • IN • US • UAE • EU','#0a4455'],['☽ ZAKAT','Calculate your zakat','AUTO CALC','Using live gold prices','#5a4a0a']];
+var NAV=[['home','Home'],['trade','Trade'],['markets','Markets'],['forex','Forex'],['shops','Shops'],['qr','QR Pay'],['tools','Tools'],['history','History'],['account','Account'],['about','About']];
+var TTS=[['buy','📥 Buy'],['sell','📤 Sell'],['xfr','🌐 Transfer'],['gift','🎁 Gift'],['wd','🚚 Withdraw']];
+var TLS=[['save','💰 Auto Save'],['chart','📊 Charts'],['avg','🧮 Avg Price'],['zakat','☽ Zakat']];
+var CUR={USD:['$',1],BDT:['৳',110],INR:['₹',83.2],AED:['AED ',3.67],SAR:['SAR ',3.75],GBP:['£',.79],EUR:['€',.92],SGD:['S$',1.34],QAR:['QAR ',3.64],KWD:['KD ',.31],JPY:['¥',149.5],AUD:['A$',1.52]};
+// storage
+function ld(){try{return JSON.parse(localStorage.getItem('sb2_u')||'{}')}catch(e){return{}}}
+function sv(u){try{var a=ld();a[u.id]=u;localStorage.setItem('sb2_u',JSON.stringify(a))}catch(e){}}
+function cur(){try{return localStorage.getItem('sb2_cur')}catch(e){return null}}
+function setCur(v){try{v?localStorage.setItem('sb2_cur',v):localStorage.removeItem('sb2_cur')}catch(e){}}
+function toast(m){var e=$('tb');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},3000)}
+function fN(n){return n>=1?n.toFixed(2):n>=.01?n.toFixed(4):n.toPrecision(4)}
+function opts(sel,fn){return Object.keys(AS).map(function(k){return'<option value="'+k+'"'+(k===sel?' selected':'')+'>'+AS[k].i+' '+AS[k].n.split(' ')[0]+'</option>'}).join('')}
+// auth
+function authTab(t){$('atl').classList.toggle('on',t=='l');$('atr').classList.toggle('on',t=='r');$('lf').style.display=t=='l'?'block':'none';$('rf').style.display=t=='r'?'block':'none'}
+function doLogin(){var id=$('lph').value.trim(),p=$('lpin').value.trim(),e=$('lerr'),u=ld()[id];if(!u||u.pin!==p){e.style.display='block';e.textContent='Wrong phone/PIN';return}U=u;setCur(id);boot()}
+function doReg(){var n=$('rn').value.trim(),ph=$('rph').value.trim(),p1=$('rp1').value.trim(),p2=$('rp2').value.trim(),e=$('rerr');e.style.display='block';
+  if(!n||!ph||!p1||!p2)return e.textContent='Fill all fields';if(p1.length!==4||isNaN(p1))return e.textContent='PIN must be 4 digits';if(p1!==p2)return e.textContent='PINs do not match';if(ld()[ph])return e.textContent='Account already exists';
+  U={id:ph,name:n,phone:ph,country:$('rc').value,pin:p1,metals:{gold:0,silver:0,plat:0,diam:0},invested:{gold:0,silver:0,plat:0,diam:0},stocks:{},txns:[],settings:{bio:1,twofa:1,pn:1,tn:1,pr:0},bank:null,as:{amount:10,collected:0}};sv(U);setCur(ph);toast('Welcome '+n+'! Account created 🎉');boot()}
+function logout(){stopCam();setCur(null);U=null;$('auth').classList.add('on');toast('Logged out')}
+// nav
+function go(p,sub){if(sub)tools=sub;location.hash=p;route()}
+function goT(t){TT=t;go('trade')}
+function route(){var h=(location.hash||'#home').slice(1);if(!$('p-'+h))h='home';if(!U){$('auth').classList.add('on');return}$('auth').classList.remove('on');
+  document.querySelectorAll('.pg').forEach(function(s){s.classList.toggle('on',s.id==='p-'+h)});
+  document.querySelectorAll('#links a').forEach(function(a){a.classList.toggle('on',a.dataset.p===h)});
+  if(h!=='qr')stopCam();window.scrollTo(0,0);({home:rHome,trade:rTrade,markets:rStocks,forex:rFx,shops:rShops,qr:rQR,tools:rTools,history:rHist,account:rAcc}[h]||function(){})()}
+window.addEventListener('hashchange',route);
+// prices
+function initP(){var t=Date.now();P.gold=Math.round((67.45+Math.sin(t/9e5)*2.8+Math.cos(t/18e5)*1.2)*100)/100;P.silver=Math.round((.85+Math.sin(t/8e5)*.04)*1e3)/1e3;P.plat=Math.round((31.2+Math.sin(t/11e5)*1.2)*100)/100;P.diam=Math.round(5200+Math.sin(t/12e5)*180);tick();setTimeout(function(){initP();if(U)route()},6e4)}
+var BASE={gold:65,silver:.82,plat:30,diam:5000};
+function chg(m){return(P[m]-BASE[m])/BASE[m]*100}
+function tick(){var d=Object.keys(AS).map(function(m){var c=chg(m);return'<span style="color:'+(m=='gold'?'#e8b422':m=='silver'?'#8aafd0':m=='plat'?'#a070d0':'#22d3ee')+'">'+AS[m].i+' $'+fN(P[m])+'/'+AS[m].u+' <em style="font-style:normal;color:'+(c>=0?'#10b981':'#f43f5e')+'">'+(c>=0?'▲+':'▼')+c.toFixed(1)+'%</em></span>'}).join('');$('tki').innerHTML=d+d}
+function line(cv,data,col,h){if(!cv)return;var w=cv.offsetWidth||300;cv.width=w*2;cv.height=h*2;var x=cv.getContext('2d');x.scale(2,2);var mn=Math.min.apply(0,data),mx=Math.max.apply(0,data),r=(mx-mn)||1;
+  var p=data.map(function(v,i){return[i/(data.length-1)*w,h-6-((v-mn)/r)*(h-14)]});var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,col+'55');g.addColorStop(1,col+'00');
+  x.beginPath();x.moveTo(0,h);p.forEach(function(a){x.lineTo(a[0],a[1])});x.lineTo(w,h);x.fillStyle=g;x.fill();x.beginPath();p.forEach(function(a,i){i?x.lineTo(a[0],a[1]):x.moveTo(a[0],a[1])});x.strokeStyle=col;x.lineWidth=2;x.lineJoin='round';x.stroke();x.beginPath();x.arc(p[p.length-1][0]-3,p[p.length-1][1],4,0,7);x.fillStyle=col;x.fill()}
+function series(m,n,sp){var b=P[m],mul={gold:1,silver:.01,plat:.5,diam:80}[m],a=[];for(var i=0;i<n;i++){a.push(b-(n-1-i)/(n-1)*sp*mul+Math.sin(i*1.7)*mul*sp/12)}a[n-1]=b;return a}
+// home
+function totals(){var v=0,i=0;for(var m in AS){v+=(U.metals[m]||0)*P[m];i+=U.invested[m]||0}return{v:v,i:i}}
+function rHome(){var t=totals(),pn=t.v-t.i;$('ptot').textContent='$'+fN(t.v);$('pinv').textContent='$'+fN(t.i);var pe=$('ppnl');pe.textContent=(pn>=0?'+':'')+fN(pn)+' ('+(t.i?(pn/t.i*100).toFixed(1):0)+'%)';pe.style.color=pn>=0?'#10b981':'#f43f5e';
+  var sp=0;for(var k in U.stocks)sp+=U.stocks[k].qty*(ST.filter(function(s){return s[0]==k})[0]||[0,0,0,0,0])[4];
+  $('pfrow').innerHTML=Object.keys(AS).map(function(m){return'<div class="tab'+(m==CA?' on gold':'')+'" onclick="setA(\''+m+'\')" style="color:'+(m==CA?'':'#fff')+';background:'+(m==CA?'':'rgba(255,255,255,.07)')+';border-color:transparent;text-align:center">'+AS[m].i+' '+(U.metals[m]||0).toFixed(4)+AS[m].u+'</div>'}).join('')+'<div class="tab" onclick="go(\'markets\')" style="color:#fff;background:rgba(255,255,255,.07);border-color:transparent;text-align:center">📈 $'+sp.toFixed(2)+'</div>';
+  $('atabs').innerHTML=Object.keys(AS).map(function(m){return'<div class="tab'+(m==CA?' on gold':'')+'" onclick="setA(\''+m+'\')">'+AS[m].i+' '+AS[m].n.split(' ')[0]+'</div>'}).join('')+'<div class="tab" onclick="go(\'markets\')">📈 Stocks</div><div class="tab" onclick="go(\'forex\')">💱 Forex</div>';
+  var a=AS[CA],c=chg(CA);$('an').textContent=a.n;$('mp').textContent='$'+fN(P[CA])+'/'+a.u;$('mc').textContent=(c>=0?'▲ +':'▼ ')+c.toFixed(1)+'% today';$('mc').className=c>=0?'up':'dn';
+  $('bal').textContent=BAL?(U.metals[CA]||0).toFixed(4)+' '+a.u:'Tap Balance';line($('spk'),series(CA,10,3.4),a.c,70);ad()}
+function setA(m){CA=m;route()}
+function togBal(){BAL=!BAL;rHome()}
+function ad(){var a=ADS[adI%ADS.length];$('ad').style.background='linear-gradient(135deg,#0a0e1a,'+a[4]+')';$('ad').innerHTML='<span class="tg" style="background:var(--gold);color:#0a0e1a">'+a[0]+'</span><div style="font-weight:700">'+a[1]+'</div><b>'+a[2]+'</b><div class="mut">'+a[3]+'</div>'}
+setInterval(function(){adI++;if(U&&location.hash.slice(1)in{'':1,home:1})ad()},3600);
+// trade
+function rTrade(){$('ttabs').innerHTML=TTS.map(function(t){return'<div class="tab'+(t[0]==TT?' on gold':'')+'" onclick="TT=\''+t[0]+'\';rTrade()">'+t[1]+'</div>'}).join('');
+  $('tassets').innerHTML=Object.keys(AS).map(function(m){return'<div class="tab'+(m==CA?' on':'')+'" onclick="CA=\''+m+'\';rTrade()">'+AS[m].i+' '+AS[m].n.split(' ')[0]+'</div>'}).join('');
+  var a=AS[CA],b=U.metals[CA]||0,c=C[U.country]||C.BD,f='',i='';
+  var ca=Object.keys(C).map(function(k){return'<option value="'+k+'">'+C[k][0]+' '+C[k][1]+'</option>'}).join('');
+  if(TT=='buy'){f='<label>Amount (USD $)</label><input type="number" id="x1" placeholder="e.g. 500" oninput="calcT()"><div class="dk" style="margin-top:12px"><div class="row"><span>You Get</span><b id="o1">0.000000</b></div></div><label>Payment Method</label><select id="pm"><option>bKash</option><option>Nagad</option><option>UPI</option><option>PayPal</option><option>Stripe</option><option>Wise</option><option>Bank Transfer</option><option>Crypto (USDT)</option></select>';
+    i='<div class="row"><span>Market Price</span><b>$'+fN(P[CA])+'/'+a.u+'</b></div><div class="row"><span>Your Country</span><b>'+c[0]+' '+c[1]+'</b></div><div class="row"><span>Local Price</span><b>'+c[2]+' '+fN(P[CA]*c[3])+'/'+a.u+'</b></div><div class="row"><span>Your Balance</span><b>'+b.toFixed(4)+' '+a.u+'</b></div>'}
+  if(TT=='sell'){f='<label>Quantity to Sell</label><input type="number" id="x1" oninput="calcT()"><div class="dk" style="margin-top:12px"><div class="row"><span>You Receive</span><b id="o1">$0.00</b></div><div class="row"><span>Fee (1%)</span><b id="o2">$0</b></div></div><label>Payout To</label><select><option>Bank Account</option><option>bKash</option><option>PayPal</option><option>Wise</option><option>Crypto (USDT)</option></select>';
+    i='<div class="row"><span>Your Balance</span><b>'+b.toFixed(4)+' '+a.u+'</b></div><div class="row"><span>Sell Price/Unit</span><b>$'+fN(P[CA]*.975)+'/'+a.u+'</b></div><div class="row"><span>Total Value</span><b>$'+fN(b*P[CA])+'</b></div>'}
+  if(TT=='xfr'){f='<label>Recipient Phone / Account</label><input id="x2" placeholder="+971 XX XXXXXXX"><label>To Country</label><select id="x3" onchange="rTrade()">'+ca+'</select><label>Quantity ('+a.u+')</label><input type="number" id="x1" oninput="calcT()"><div class="dk" style="margin-top:12px"><div class="row"><span>Approx Value (USD)</span><b id="o1">$0.00</b></div><div class="row"><span>Transfer Fee</span><b>$2.50</b></div></div><label>Message (Optional)</label><input placeholder="Transfer note…">';
+    i='<div class="row"><span>From</span><b>'+c[0]+' '+c[1]+'</b></div><div class="row"><span>Your Balance</span><b>'+b.toFixed(4)+' '+a.u+'</b></div><div class="row"><span>Rate</span><b>1g Gold = $'+fN(P.gold)+'</b></div>'}
+  if(TT=='gift'){f='<label>Recipient Mobile / Account</label><input id="x2" type="tel" placeholder="Any country number"><label>Amount ('+a.u+')</label><input type="number" id="x1" oninput="calcT()"><div class="dk" style="margin-top:12px"><div class="row"><span>Est. Value</span><b id="o1">$0.00</b></div><div class="row"><span>Gift Fee</span><b>$1.00</b></div></div><label>Gift Message</label><input placeholder="Happy Birthday! 🎂">';
+    i='<div class="row"><span>Your Balance</span><b>'+b.toFixed(4)+' '+a.u+'</b></div><div class="row"><span>Recipient</span><b>Any country</b></div>'}
+  if(TT=='wd'){f='<label>Quantity ('+a.u+')</label><input type="number" id="x1"><label>Full Address</label><input placeholder="Street, City, ZIP"><label>Country</label><select><option>Bangladesh</option><option>India</option><option>UAE</option><option>Saudi Arabia</option><option>Qatar</option><option>Kuwait</option><option>UK</option><option>USA</option><option>Germany</option><option>Singapore</option></select><label>Contact Number</label><input type="tel">';
+    i='<div class="row"><span>Available</span><b>'+b.toFixed(4)+' '+a.u+'</b></div><div class="row"><span>Minimum</span><b>1g / 1ct</b></div><div class="row"><span>Delivery Charge</span><b>$5.00</b></div><div class="row"><span>Delivery Time</span><b>5-10 Business Days</b></div>'}
+  $('tform').innerHTML='<h3>'+TTS.filter(function(t){return t[0]==TT})[0][1]+' '+a.n+'</h3>'+f+'<button class="btn" onclick="openPin(\''+TT+'\')">Confirm</button>';$('tinfo').innerHTML=i}
+function calcT(){var q=parseFloat($('x1').value)||0;if(TT=='buy')$('o1').textContent=(q/P[CA]).toFixed(6)+' '+AS[CA].u;else if(TT=='sell'){$('o1').textContent='$'+(q*P[CA]*.99).toFixed(4);$('o2').textContent='$'+(q*P[CA]*.01).toFixed(4)}else $('o1').textContent='$'+(q*P[CA]).toFixed(2)}
+// pin
+function buildKp(){var h='';'123456789'.split('').forEach(function(d){h+='<button onclick="kp(\''+d+'\')">'+d+'</button>'});h+='<button onclick="closePin()" style="font-size:12px;color:var(--red)">Cancel</button><button onclick="kp(\'0\')">0</button><button onclick="pinV=pinV.slice(0,-1);dots()">⌫</button>';$('kp').innerHTML=h}
+function dots(){[].forEach.call($('pd').children,function(e,i){e.classList.toggle('f',i<pinV.length)})}
+function openPin(a){if(!U)return;pinA=a;pinV='';dots();$('pt').textContent={buy:'Confirm Purchase',sell:'Confirm Sale',wd:'Confirm Withdrawal',gift:'Confirm Gift',xfr:'Confirm Transfer',stock:'Confirm Stock Order'}[a];$('pmod').classList.add('on')}
+function closePin(){$('pmod').classList.remove('on');pinV='';dots()}
+function kp(d){if(pinV.length<4){pinV+=d;dots();if(pinV.length==4)setTimeout(procPin,250)}}
+document.addEventListener('keydown',function(e){if($('pmod').classList.contains('on')){if(/^\d$/.test(e.key))kp(e.key);if(e.key=='Backspace'){pinV=pinV.slice(0,-1);dots()}}});
+function procPin(){if(pinV!==U.pin){closePin();toast('Wrong PIN ❌');return}closePin();var ts=new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),m=CA,q=parseFloat(($('x1')||{}).value)||0,u=AS[m].u;
+  if(pinA=='stock')return procSt();
+  if(pinA=='buy'){if(q<1)return toast('Minimum $1');var g=q/P[m];U.metals[m]=(U.metals[m]||0)+g;U.invested[m]=(U.invested[m]||0)+q;U.txns.unshift(rc({type:'buy',asset:m,qty:g,usd:q,ts:ts,price:P[m],pay:($('pm')||{}).value||'-'}));SR=U.txns[0];toast('✅ '+g.toFixed(6)+' '+u+' purchased!')}
+  else if(pinA=='sell'){if(q<=0||q>(U.metals[m]||0))return toast('Insufficient balance');var v=q*P[m]*.99;U.metals[m]-=q;U.txns.unshift({type:'sell',asset:m,qty:q,usd:v,ts:ts});toast('✅ $'+v.toFixed(2)+' received!')}
+  else if(pinA=='wd'){if(q<1)return toast('Minimum 1');if(q>(U.metals[m]||0))return toast('Insufficient balance');U.metals[m]-=q;U.txns.unshift({type:'wd',asset:m,qty:q,usd:0,ts:ts});toast('✅ Withdrawal confirmed!')}
+  else{if(!$('x2').value)return toast('Enter recipient');if(q<=0||q>(U.metals[m]||0))return toast('Insufficient balance');U.metals[m]-=q;U.txns.unshift({type:pinA,asset:m,qty:q,usd:q*P[m],ts:ts,to:$('x2').value});toast(pinA=='gift'?'🎁 Gift sent!':'🌐 Transfer confirmed!')}
+  sv(U);go('home');if(SR){rcModal(SR);SR=null}}
+// stocks
+function stkPf(){var v=0,p=0;for(var k in U.stocks){var s=ST.filter(function(x){return x[0]==k})[0];if(s){v+=U.stocks[k].qty*s[4];p+=(s[4]-U.stocks[k].avgBuy)*U.stocks[k].qty}}return[v,p]}
+function rStocks(){var f=[['all','All'],['tech','🖥️ Tech'],['finance','🏦 Finance'],['auto','🚗 Auto'],['energy','🛢️ Energy'],['retail','🛒 Retail'],['bd','🇧🇩 BD'],['in','🇮🇳 IN'],['me','🌙 ME']];
+  $('stabs').innerHTML=f.map(function(t){return'<div class="tab'+(t[0]==SF?' on':'')+'" onclick="SF=\''+t[0]+'\';rStocks()">'+t[1]+'</div>'}).join('');
+  var p=stkPf();$('stkpf').textContent='$'+p[0].toFixed(2);$('stkpnl').textContent=(p[1]>=0?'+':'')+'$'+p[1].toFixed(2);$('stkpnl').style.color=p[1]>=0?'#10b981':'#f43f5e';
+  $('slist').innerHTML=ST.filter(function(s){return SF=='all'||(SF=='bd'&&s[3]=='bd')||(SF=='in'&&s[3]=='in')||(SF=='me'&&'ae sa qa kw'.indexOf(s[3])>=0)||s[2]==SF}).map(function(s){var h=U.stocks[s[0]],up=s[5]>=0;
+    return'<div class="card si" onclick="openSt(\''+s[0]+'\')" style="margin:0"><div class="lg" style="background:'+(SC[s[2]]||'#64748b')+'">'+s[0].substr(0,4)+'</div><div style="flex:1;min-width:0"><b>'+s[1]+'</b><div class="mut">'+s[0]+' • '+s[2].toUpperCase()+' • '+s[3].toUpperCase()+(h?' • <b>'+h.qty+' shares</b>':'')+'</div></div><div style="text-align:right"><b class="pf">$'+s[4].toFixed(2)+'</b><div class="'+(up?'up':'dn')+'" style="font-size:12px;font-weight:700">'+(up?'▲+':'▼')+s[5].toFixed(1)+'%</div></div></div>'}).join('')}
+var CS2=null;
+function openSt(sym){CS2=ST.filter(function(s){return s[0]==sym})[0];side='buy';var s=CS2,up=s[5]>=0;$('sdl').textContent=s[0].substr(0,4);$('sdl').style.background=SC[s[2]]||'#64748b';$('sdn').textContent=s[1];$('sdm2').textContent=s[0]+' • '+s[2].toUpperCase()+' • '+s[3].toUpperCase();$('sdp').textContent='$'+s[4].toFixed(2);$('sdc').textContent=(up?'▲ +':'▼ ')+s[5].toFixed(2)+'%';$('sdc').className=up?'up':'dn';
+  var p=s[4];$('sdst').innerHTML=[['Open',p*.998],['High',p*1.015],['Low',p*.982],['52W High',p*1.08],['52W Low',p*.87]].map(function(r){return'<div class="row"><span>'+r[0]+'</span><b>$'+r[1].toFixed(2)+'</b></div>'}).join('')+stX(s);
+  $('sdcu').innerHTML=Object.keys(CUR).map(function(k){return'<option>'+k+'</option>'}).join('');$('sdq').value='';$('sdab').textContent=DESC[sym]||s[1]+' is a globally recognised '+s[2]+' company traded on major exchanges, serving millions of customers worldwide.';
+  $('sdper').innerHTML=['1d','1w','1m','3m','1y'].map(function(x){return'<div class="tab" onclick="SPer=\''+x+'\';stChart()">'+x.toUpperCase()+'</div>'}).join('');SPer='1d';sideSt('buy');posSt();$('sdm').classList.add('on');stChart()}
+function stChart(){var n={'1d':20,'1w':28,'1m':30,'3m':45,'1y':52}[SPer],v={'1d':.008,'1w':.02,'1m':.05,'3m':.1,'1y':.18}[SPer],b=CS2[4],d=[b*(1-v*1.2)];for(var i=1;i<n;i++)d.push(Math.max(b*.5,d[i-1]+(b-d[0])/(n-1)+(Math.random()-.45)*b*v*.4));d[n-1]=b;line($('sdch'),d,CS2[5]>=0?'#10b981':'#f43f5e',280);[].forEach.call($('sdper').children,function(e){e.classList.toggle('on',e.textContent.toLowerCase()==SPer)})}
+function stX(s){var h=0;for(var i=0;i<s[0].length;i++)h+=s[0].charCodeAt(i);return[['Prev Close','$'+(s[4]/(1+s[5]/100)).toFixed(2)],['Volume',(h%90+10)+'.'+h%9+'M'],['Mkt Cap','$'+(h%900+20)+'B'],['P/E Ratio',(h%35+8)+'.'+h%10+'x'],['Dividend Yield',(h%4)+'.'+h%10+'%'],['Exchange',s[3]=='us'?'NYSE / NASDAQ':s[3].toUpperCase()]].map(function(r){return'<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join('')}
+function posSt(){var h=U.stocks[CS2[0]];$('sdh').textContent=h?h.qty:0;$('sda').textContent=h?'$'+h.avgBuy.toFixed(2):'—';var e=$('sdpl');if(h){var p=(CS2[4]-h.avgBuy)*h.qty;e.textContent=(p>=0?'+':'')+'$'+p.toFixed(2);e.style.color=p>=0?'#10b981':'#f43f5e'}else e.textContent='—'}
+function sideSt(s){side=s;$('sdb').className='tab'+(s=='buy'?' on':'');$('sds').className='tab'+(s=='sell'?' on':'');$('sdbtn').textContent=s=='buy'?'📈 Place Buy Order':'📉 Place Sell Order';calcSt()}
+function calcSt(){var q=parseFloat($('sdq').value)||0,c=CUR[$('sdcu').value],p=CS2[4]*c[1],t=p*q,d=$('sdcu').value=='JPY'?0:2;$('sdpp').textContent=c[0]+p.toFixed(d);$('sdcm').textContent=c[0]+(t*.001).toFixed(d);$('sdt').textContent=c[0]+(t*1.001).toFixed(d)}
+function procSt(){var q=parseFloat($('sdq').value)||0;if(q<1)return toast('Enter number of shares');var s=CS2[0],p=CS2[4],ts=new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'});
+  if(side=='buy'){var h=U.stocks[s]||(U.stocks[s]={qty:0,avgBuy:0,invested:0});h.invested+=p*q;h.qty+=q;h.avgBuy=h.invested/h.qty;U.txns.unshift(rc({type:'stock-buy',asset:'stock',sym:s,name:CS2[1],qty:q,usd:p*q,fee:p*q*.001,price:p,pay:$('sdpay').value,ts:ts}));SR=U.txns[0];toast('✅ '+q+' shares of '+s+' bought @ $'+p.toFixed(2))}
+  else{var h2=U.stocks[s];if(!h2||q>h2.qty)return toast('Not enough shares held');h2.qty-=q;h2.invested-=h2.avgBuy*q;if(h2.qty<=0)delete U.stocks[s];U.txns.unshift({type:'stock-sell',asset:'stock',sym:s,qty:q,usd:p*q*.999,ts:ts});toast('✅ '+q+' shares of '+s+' sold @ $'+p.toFixed(2))}
+  sv(U);$('sdq').value='';calcSt();posSt();rStocks();if(SR){rcModal(SR);SR=null}}
+// forex
+function rFx(){$('fxp').innerHTML=Object.keys(AS).map(function(m){return'<div class="row"><span>'+AS[m].i+' '+AS[m].n.split(' ')[0]+' in USD</span><b>$'+fN(P[m])+'/'+AS[m].u+'</b></div>'}).join('');if(!$('fxs').options.length)$('fxs').innerHTML=opts('gold');calcFx()}
+function calcFx(){var a=parseFloat($('fxa').value)||100,m=$('fxs').value||'gold',q=a/P[m];$('fxr').innerHTML='<div class="row"><span>USD $'+a+'</span><b>= '+q.toFixed(6)+' '+AS[m].u+'</b></div>'+['BD','IN','US','GB','AE','SA','EU','QA','KW','JP','AU'].map(function(k){var c=C[k];return'<div class="row"><span>'+c[0]+' '+c[2]+'</span><b>'+(a*c[3]).toFixed(2)+' '+c[2]+' = '+q.toFixed(6)+' '+AS[m].u+'</b></div>'}).join('')}
+// shops
+function rShops(){var f=[['all','All'],['bd','🇧🇩 Bangladesh'],['in','🇮🇳 India'],['ae','🇦🇪 UAE'],['sa','🇸🇦 Saudi'],['qa','🇶🇦 Qatar'],['kw','🇰🇼 Kuwait'],['gb','🇬🇧 UK'],['us','🇺🇸 USA'],['eu','🇪🇺 Europe'],['sg','🇸🇬 SG/MY'],['g','🥇 Gold'],['d','💠 Diamond']];
+  $('shf').innerHTML=f.map(function(t){return'<div class="tab'+(t[0]==SHF?' on':'')+'" onclick="SHF=\''+t[0]+'\';rShops()">'+t[1]+'</div>'}).join('');var nm={g:'🥇 Gold',s:'🥈 Silver',p:'💎 Platinum',d:'💠 Diamond'};
+  $('shl').innerHTML=SH.filter(function(s){return SHF=='all'||(SHF=='g'||SHF=='d'?s[3].indexOf(SHF)>=0:s[2]==SHF)}).map(function(s){return'<div class="card" style="margin:0"><b>'+s[0]+(s[4]?' <span class="up">✓</span>':'')+'</b><div class="mut">📍 '+s[1]+'</div><div class="mut">📞 '+s[6]+'</div><div>'+s[3].replace(/ /g,'').split('').map(function(t){return'<span class="tg">'+nm[t]+'</span>'}).join('')+(s[4]?'<span class="tg">✓ Verified</span>':'')+(s[5]?'<span class="tg">🌐 Intl</span>':'')+'</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm o" onclick="toast(\'📞 Calling: '+s[6]+'\')">📞 Call</button>'+(s[7]?'<a class="btn sm" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="'+s[7]+'">🌐 Website</a>':'')+'</div></div>'}).join('')}
+// qr
+var QP='',camT;
+function rQR(){var id=U.id+QP,x=$('qrc').getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,165,165);var sd=id.split('').reduce(function(a,b){return a+b.charCodeAt(0)},0);
+  [[5,5],[102,5],[5,102]].forEach(function(p){x.fillStyle='#000';x.fillRect(p[0],p[1],58,58);x.fillStyle='#fff';x.fillRect(p[0]+10,p[1]+10,38,38);x.fillStyle='#000';x.fillRect(p[0]+19,p[1]+19,20,20)});
+  for(var r=0;r<17;r++)for(var c=0;c<17;c++){if(r<7&&c<7||r<7&&c>9||r>9&&c<7)continue;if((sd*r*17+c*13+r+c)%5!==0){x.fillStyle='#000';x.fillRect(5+c*9,5+r*9,7,7)}}
+  x.fillStyle='#c8960c';x.font='bold 8px sans-serif';x.textAlign='center';x.fillText('SkyBrothers',83,161);$('qrp').textContent=U.id;qx()}
+function togCam(){if(camS)return stopCam();$('cbt').textContent='⏳ Requesting…';navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(function(s){camS=s;$('cam').srcObject=s;$('cst').textContent='📷 Camera active — scan QR code';$('cbt').textContent='⏹ Stop Camera';if('BarcodeDetector' in window){var bd=new BarcodeDetector({formats:['qr_code']});camT=setInterval(function(){bd.detect($('cam')).then(function(r){if(r.length)gotScan(r[0].rawValue)}).catch(function(){})},600)}else setTimeout(function(){if(camS)demoScan()},4000)}).catch(function(){$('cbt').textContent='📷 Camera';toast('Camera permission denied — use Demo')})}
+function stopCam(){clearInterval(camT);if(camS){camS.getTracks().forEach(function(t){t.stop()});camS=null}var v=$('cam');if(v)v.srcObject=null;var b=$('cbt');if(b)b.textContent='📷 Camera'}
+function demoScan(){gotScan(['+880-1712-345678','+91-98765-43210','+971-50-123-4567'][Math.floor(Math.random()*3)])}
+function gotScan(v){var p=String(v),m=p.match(/to=([^&]+)/);if(m)p=decodeURIComponent(m[1]);$('srp').textContent=p;$('scr').style.display='block';if(!U.scans)U.scans=[];U.scans.unshift({p:p,t:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})});U.scans=U.scans.slice(0,8);sv(U);toast('✅ QR scanned: '+p);if(camS)stopCam();qx()}
+function saveCt(){var p=$('srp').textContent;if(!U.contacts)U.contacts=[];if(U.contacts.indexOf(p)<0)U.contacts.push(p);sv(U);toast('💾 Contact saved');qx()}
+function payTo(p,t){TT=t;go('trade');setTimeout(function(){if($('x2'))$('x2').value=p},50)}
+function reqLink(){return 'skybrothers://pay?to='+U.id+'&asset='+$('qra').value+'&amt='+(parseFloat($('qrm').value)||0)+'&note='+encodeURIComponent($('qrn').value)}
+function genReq(){QP='|'+$('qra').value+'|'+$('qrm').value+'|'+$('qrn').value;rQR();$('qrl').textContent=reqLink();toast('✅ Request QR generated')}
+function clrReq(){QP='';rQR();toast('QR reset to my account')}
+function copyReq(){var l=reqLink();if(navigator.clipboard)navigator.clipboard.writeText(l).then(function(){toast('✅ Request link copied')}).catch(function(){toast(l)});else toast(l)}
+function clrScans(){U.scans=[];sv(U);qx()}
+function qx(){var ct=(U.contacts||[]).map(function(p){return'<div class="row"><span>👤 '+p+'</span><span><button class="btn sm" onclick="payTo(\''+p+'\',\'xfr\')">Send</button> <button class="btn sm o" onclick="payTo(\''+p+'\',\'gift\')">Gift</button></span></div>'}).join('')||'<div class="mut">No saved contacts yet — scan a QR and tap Save Contact.</div>',sc=(U.scans||[]).map(function(s){return'<div class="row"><span>📷 '+s.p+'</span><span class="mut">'+s.t+'</span></div>'}).join('')||'<div class="mut">No scans yet.</div>';
+$('qx').innerHTML='<div class="card"><h3>💵 Request Payment</h3><p class="mut">Create a QR that carries an amount, so the payer only has to scan.</p><label>Asset</label><select id="qra">'+opts('gold')+'</select><label>Amount ('+AS.gold.u+'/ct)</label><input type="number" id="qrm" placeholder="e.g. 0.5"><label>Note</label><input id="qrn" placeholder="What is it for?"><div style="display:flex;gap:8px"><button class="btn" onclick="genReq()">Generate QR</button><button class="btn o" onclick="copyReq()">Copy Link</button><button class="btn o" onclick="clrReq()">Reset</button></div><div class="mut" id="qrl" style="margin-top:10px;word-break:break-all"></div></div><div><div class="card"><h3>⌨️ Pay by Account</h3><label>Mobile / Account</label><input id="qpa" placeholder="+880 …"><div style="display:flex;gap:8px"><button class="btn" onclick="payTo($(\'qpa\').value,\'xfr\')">🌐 Transfer</button><button class="btn o" onclick="payTo($(\'qpa\').value,\'gift\')">🎁 Gift</button></div></div><div class="card"><h3>👥 Saved Contacts</h3>'+ct+'</div><div class="card"><div style="display:flex;justify-content:space-between"><h3>🕘 Scan History</h3><button class="btn sm o" onclick="clrScans()">Clear</button></div>'+sc+'</div></div>'}
+function qrAct(t){var p=$('srp').textContent;TT=t;go('trade');setTimeout(function(){if($('x2'))$('x2').value=p},50)}
+function shareQR(){if(navigator.share)navigator.share({title:'My SkyBrothers QR',text:'Account: '+U.id}).catch(function(){});else toast('Account: '+U.id)}
+function copyAcc(){if(navigator.clipboard)navigator.clipboard.writeText(U.id).then(function(){toast('✅ Copied: '+U.id)}).catch(function(){toast('Account: '+U.id)});else toast('Account: '+U.id)}
+// tools
+function rTools(){$('tltabs').innerHTML=TLS.map(function(t){return'<div class="tab'+(t[0]==tools?' on gold':'')+'" onclick="tools=\''+t[0]+'\';rTools()">'+t[1]+'</div>'}).join('');var b='';
+  if(tools=='save'){var a=U.as||{amount:10,collected:0};b='<div class="grid g2"><div class="card"><div style="display:flex;justify-content:space-between"><h3>🥇 Gold Saving Plan</h3><span class="tg">Active ✓</span></div><p class="mut" style="margin:8px 0">$'+a.amount.toFixed(2)+'/month</p><div style="height:8px;background:var(--bd);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+Math.min(100,a.collected*100)+'%;background:var(--gold)"></div></div><div class="mut" style="display:flex;justify-content:space-between;margin-top:6px"><span>Collected: '+a.collected.toFixed(4)+'g</span><span>Target: 1g</span></div></div><div class="card"><label>Amount (USD)</label><input type="number" id="asa" value="'+a.amount+'"><label>Asset</label><select>'+opts('gold')+'</select><label>Frequency</label><select><option>Daily</option><option selected>Monthly</option><option>Weekly</option></select><label>Payment</label><select><option>bKash</option><option>Nagad</option><option>UPI</option><option>Bank Transfer</option><option>PayPal</option></select><button class="btn" onclick="U.as=Object.assign({},U.as,{amount:parseFloat($(\'asa\').value)||10});sv(U);toast(\'✅ Auto Save plan updated!\');rTools()">Update Plan ✓</button></div></div>'}
+  if(tools=='chart'){b='<div class="grid g2"><div class="card"><div style="display:flex;justify-content:space-between"><h3>Price History</h3><select id="cha" style="width:auto" onchange="drawCh()">'+opts('gold')+'</select></div><canvas id="chc" height="200" style="margin-top:10px"></canvas><div class="tabs" style="margin-top:10px" id="chp"></div></div><div class="dk"><div class="row"><span>52W High</span><b id="c52h"></b></div><div class="row"><span>52W Low</span><b id="c52l"></b></div><div class="row"><span>Monthly Change</span><b class="up">+3.2%</b></div><div class="row"><span>Annual Return</span><b class="up">+15.6%</b></div></div></div>'}
+  if(tools=='avg'){var t=totals(),g=U.metals.gold||0,gv=g*P.gold,gi=U.invested.gold||0,gp=gv-gi;b='<div class="grid g2"><div class="dk"><div class="row"><span>🥇 Gold Invested</span><b>$'+gi.toFixed(2)+'</b></div><div class="row"><span>🥇 Avg Buy Price</span><b>'+(g>0?'$'+(gi/g).toFixed(2)+'/g':'—')+'</b></div><div class="row"><span>🥇 Current Value</span><b>$'+gv.toFixed(2)+'</b></div><div class="row"><span>🥇 P&amp;L</span><b style="color:'+(gp>=0?'#10b981':'#f43f5e')+'">'+(gp>=0?'+':'')+'$'+gp.toFixed(2)+'</b></div><div class="row"><span>🥈 Silver Invested</span><b>$'+(U.invested.silver||0).toFixed(2)+'</b></div><div class="row"><span>💎 Platinum Invested</span><b>$'+(U.invested.plat||0).toFixed(2)+'</b></div><div class="row"><span>💠 Diamond Invested</span><b>$'+(U.invested.diam||0).toFixed(2)+'</b></div><div class="row"><span>Total Portfolio</span><b>$'+t.v.toFixed(2)+'</b></div></div><div class="card" style="text-align:center"><div style="font-size:44px">'+(t.v>0?(t.v>=t.i?'📈':'📉'):'📊')+'</div><h3>'+(t.v>0?'Invested $'+t.i.toFixed(2)+' → Now $'+t.v.toFixed(2):'No investments yet')+'</h3></div></div>'}
+  if(tools=='zakat'){b='<div class="grid g2"><div class="dk"><h3 style="color:var(--gold2)">Wealth Zakat Calculation</h3><label>Gold (grams)</label><input type="number" id="zg" value="'+(U.metals.gold||0).toFixed(4)+'" oninput="calcZ()"><label>Silver (grams)</label><input type="number" id="zs" value="'+(U.metals.silver||0).toFixed(4)+'" oninput="calcZ()"><label>Cash / Other Assets (USD)</label><input type="number" id="zw" value="0" oninput="calcZ()"><div id="zr" style="margin-top:14px;text-align:center"></div></div><div class="card"><h3>Zakat Rules</h3><p class="mut" style="line-height:1.9;margin-top:8px">• Nisab: 85g Gold or 595g Silver<br>• Rate: 2.5% | Applicable after 1 lunar year above nisab<br>• Diamonds &amp; Platinum: calculated at market value against gold nisab</p></div></div>'}
+  $('tlbody').innerHTML=b;if(tools=='chart'){$('chp').innerHTML=[7,30,90,365].map(function(d){return'<div class="tab" onclick="chD='+d+';drawCh()">'+(d==365?'1Y':d+'D')+'</div>'}).join('');drawCh()}if(tools=='zakat')calcZ()}
+var chD=7;
+function drawCh(){var m=$('cha').value;line($('chc'),series(m,{7:7,30:15,90:15,365:15}[chD],{7:8,30:18,90:32,365:55}[chD]),AS[m].c,200);$('c52h').textContent='$'+fN(P[m]*1.09);$('c52l').textContent='$'+fN(P[m]*.88);[].forEach.call($('chp').children,function(e){e.classList.toggle('on',e.textContent==(chD==365?'1Y':chD+'D'))})}
+function calcZ(){var t=(parseFloat($('zg').value)||0)*P.gold+(parseFloat($('zs').value)||0)*P.silver+(parseFloat($('zw').value)||0),n=85*P.gold;$('zr').innerHTML=t>=n?'<div class="mut">Zakat applicable! Total: $'+t.toFixed(2)+'</div><div class="pf" style="font-size:30px;color:#ffd700">$'+(t*.025).toFixed(2)+'</div><div class="mut">Zakat Due (2.5%)</div>':'<div class="mut">Below nisab. Required: $'+n.toFixed(2)+'</div><div style="font-size:24px;font-weight:800;color:#ef9a9a">Not Applicable</div><div class="mut">Current: $'+t.toFixed(2)+'</div>'}
+// history
+// receipts
+var DL=null,RC=null,SR=null;if(window.claude&&claude.use)claude.use('downloads').then(function(d){DL=d}).catch(function(){});
+function rc(t){t.rid='SB'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*900+100);t.iso=new Date().toISOString();return t}
+function lt(s){return String(s==null?'':s).replace(/[^\x20-\x7E]/g,'?')}
+function hx(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+var TL={buy:'PURCHASE',sell:'SALE','stock-buy':'STOCK PURCHASE','stock-sell':'STOCK SALE',xfr:'GLOBAL TRANSFER',gift:'GIFT',wd:'PHYSICAL WITHDRAWAL'};
+function itName(t){return t.type.indexOf('stock')==0?(t.name||t.sym):AS[t.asset].n}
+function qtS(t){return t.type.indexOf('stock')==0?t.qty+' shares':t.qty.toFixed(6)+' '+AS[t.asset].u}
+function rcModal(t){RC=t;$('rcb').innerHTML='<div style="text-align:center;font-size:44px">🧾</div><h3 style="text-align:center">Payment Successful</h3><div class="dk" style="margin-top:12px"><div class="row"><span>Receipt No.</span><b>'+t.rid+'</b></div><div class="row"><span>Item</span><b>'+itName(t)+'</b></div><div class="row"><span>Quantity</span><b>'+qtS(t)+'</b></div><div class="row"><span>Total Paid</span><b>$'+((t.usd||0)+(t.fee||0)).toFixed(2)+'</b></div></div><button class="btn" onclick="dlRc()">📄 Download PDF Receipt</button><button class="btn o" onclick="$(\'rmod\').classList.remove(\'on\')">Close</button><div class="mut" style="text-align:center;margin-top:8px">Saved in History — download it again anytime.</div>';$('rmod').classList.add('on')}
+function mkPdf(t){
+if(!t.rid){t.rid='SB'+hx(t.ts+t.type+t.qty).toString(36).toUpperCase();sv(U)}
+var D=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),W=210,fee=t.fee||0,tot=(t.usd||0)+fee,st=t.type.indexOf('stock')==0,up=t.price||(t.qty?t.usd/t.qty:0),c=C[U.country]||C.BD;
+D.setFillColor(10,14,26);D.rect(0,0,W,40,'F');D.setFillColor(200,150,12);D.rect(0,40,W,1.6,'F');
+D.setFont('helvetica','bold');D.setFontSize(26);D.setTextColor(255,255,255);D.text('Sky',14,21);D.setTextColor(232,180,34);D.text('Brothers',14+D.getTextWidth('Sky'),21);
+D.setFontSize(7.5);D.setTextColor(148,163,184);D.text('GLOBAL PRECIOUS ASSETS & MARKETS',14,28);
+D.setFontSize(15);D.setTextColor(232,180,34);D.text('OFFICIAL RECEIPT',W-14,17,{align:'right'});D.setFontSize(9);D.setTextColor(255,255,255);D.text(t.rid,W-14,24,{align:'right'});
+D.setFillColor(16,185,129);D.roundedRect(W-44,28,30,7,2,2,'F');D.setFontSize(8);D.text('PAID',W-29,32.8,{align:'center'});
+function lab(x,y,a,b){D.setFont('helvetica','bold');D.setFontSize(7.5);D.setTextColor(100,116,139);D.text(a,x,y);D.setFont('helvetica','normal');D.setFontSize(10);D.setTextColor(10,14,26);D.text(lt(b),x,y+5)}
+D.setFont('helvetica','bold');D.setFontSize(9);D.setTextColor(200,150,12);D.text('BILLED TO',14,54);D.text('RECEIPT DETAILS',112,54);
+lab(14,62,'Customer',U.name);lab(14,74,'Mobile / Account',U.phone);lab(14,86,'Country',c[1]);
+lab(112,62,'Receipt No.',t.rid);lab(112,74,'Date & Time',t.ts);lab(112,86,'Transaction Type',TL[t.type]||t.type);lab(166,62,'Payment',t.pay||'-');lab(166,74,'Status','Confirmed');lab(166,86,'Currency','USD');
+D.setFillColor(10,14,26);D.rect(14,100,182,9,'F');D.setTextColor(232,180,34);D.setFont('helvetica','bold');D.setFontSize(8.5);D.text('DESCRIPTION',18,106);D.text('QUANTITY',96,106);D.text('UNIT PRICE',150,106,{align:'right'});D.text('AMOUNT',192,106,{align:'right'});
+D.setFillColor(245,247,252);D.rect(14,109,182,16,'F');D.setTextColor(10,14,26);D.setFontSize(10);D.text(lt(itName(t)),18,116);D.setFont('helvetica','normal');D.setFontSize(7.5);D.setTextColor(100,116,139);D.text(st?'Equity | '+lt(t.sym):'Precious asset | digital holding',18,121);
+D.setFontSize(9.5);D.setTextColor(10,14,26);D.text(qtS(t),96,117);D.text('$'+up.toFixed(up<1?4:2),150,117,{align:'right'});D.text('$'+(t.usd||0).toFixed(2),192,117,{align:'right'});
+D.setFontSize(9);D.setTextColor(100,116,139);D.text('Subtotal',130,138);D.text('$'+(t.usd||0).toFixed(2),192,138,{align:'right'});D.text(st?'Commission (0.1%)':'Platform fee',130,145);D.text('$'+fee.toFixed(2),192,145,{align:'right'});
+D.setFillColor(200,150,12);D.rect(110,150,86,12,'F');D.setFont('helvetica','bold');D.setFontSize(11);D.setTextColor(10,14,26);D.text('TOTAL PAID',114,158);D.text('$'+tot.toFixed(2)+' USD',192,158,{align:'right'});
+D.setFont('helvetica','normal');D.setFontSize(8);D.setTextColor(100,116,139);D.text('Approx. '+(tot*c[3]).toFixed(2)+' '+c[2]+' at the time of transaction',192,167,{align:'right'});
+D.text(D.splitTextToSize('Payment authorised with the account holder security PIN and recorded on the SkyBrothers ledger.',80),14,138);
+var cd=[hx(t.rid+t.ts),hx(t.rid+t.usd),hx(t.ts+t.qty)].map(function(n){return('0000'+n.toString(16).toUpperCase()).slice(-4)}).join('-');
+D.setDrawColor(200,150,12);D.setLineWidth(.4);D.rect(14,180,182,44);D.setFillColor(10,14,26);var sd=hx(t.rid),k=1.4,ox=19,oy=185;
+for(var r=0;r<25;r++)for(var q=0;q<25;q++){var fin=(r<7&&(q<7||q>17))||(r>17&&q<7);if(fin){var e=(r%18)<7&&(q%18)<7?(r%18):0;var rr=r>17?r-18:r,qq=q>17?q-18:q;if(rr==0||rr==6||qq==0||qq==6||(rr>1&&rr<5&&qq>1&&qq<5))D.rect(ox+q*k,oy+r*k,k,k,'F')}else if((sd>>>((r*5+q)%28)^(r*q+r+q))%3==0)D.rect(ox+q*k,oy+r*k,k,k,'F')}
+D.setFont('helvetica','bold');D.setFontSize(9);D.setTextColor(200,150,12);D.text('AUTHENTICITY VERIFICATION',60,191);D.setFont('helvetica','normal');D.setFontSize(10);D.setTextColor(10,14,26);D.text('Code: '+cd,60,198);D.setFontSize(8);D.setTextColor(100,116,139);D.text('Verify this receipt at skybrothers.global/verify',60,204);D.text('Document ID: '+t.rid,60,209);D.text('Issued: '+lt(t.ts)+' | Customer: '+lt(U.phone),60,214);
+D.setDrawColor(200,150,12);D.setLineWidth(.9);D.circle(168,203,16);D.setLineWidth(.35);D.circle(168,203,13.5);D.setFont('helvetica','bold');D.setFontSize(7.5);D.setTextColor(200,150,12);D.text('SKYBROTHERS',168,201,{align:'center'});D.text('VERIFIED',168,206.5,{align:'center'});D.setFontSize(5.5);D.text('OFFICIAL SEAL',168,210.5,{align:'center'});
+D.setDrawColor(10,14,26);D.setLineWidth(.3);D.line(14,244,72,244);D.setFont('helvetica','normal');D.setFontSize(8);D.setTextColor(100,116,139);D.text('Authorised Signatory',14,249);D.text('SkyBrothers Global Ltd.',14,253);
+D.setFillColor(10,14,26);D.rect(0,277,W,20,'F');D.setFontSize(7);D.setTextColor(148,163,184);D.text('SkyBrothers Global Ltd. | BD License BB-2024-SB-0399 | UK FCA Ref FCA-SB-983421 | MAS Licensed | skybrothers.global',W/2,284,{align:'center'});D.text('Computer-generated official receipt - no physical signature required. All investments carry risk; prices fluctuate.',W/2,289,{align:'center'});
+return D}
+function dlRc(i){var t=typeof i=='number'?U.txns[i]:RC;if(!t)return;if(!window.jspdf)return toast('PDF engine not loaded - check your connection');
+var d;try{d=mkPdf(t)}catch(e){return toast('Could not build the PDF')}
+var buf=d.output('arraybuffer'),fn='SkyBrothers-Receipt-'+t.rid+'.pdf';(DL?Promise.resolve(DL):(window.claude&&claude.use?claude.use('downloads'):Promise.resolve(null))).then(function(x){if(!x){toast('Saving files is not available in this view');return}DL=x;return x.save({filename:fn,data:buf}).then(function(){toast('✅ Receipt PDF saved')})}).catch(function(e){if(!e||e.code!='declined')toast('Could not save: '+((e&&(e.code||e.message))||'error'))})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function prRc(i){var t=U.txns[i];if(!t)return;RC=t;if(!t.rid){t.rid='SB'+hx(t.ts+t.type+t.qty).toString(36).toUpperCase();sv(U)}
+var st=t.type.indexOf('stock')==0,fee=t.fee||0,tot=(t.usd||0)+fee,up=t.price||(t.qty?t.usd/t.qty:0),c=C[U.country]||C.BD,cd=[hx(t.rid+t.ts),hx(t.rid+t.usd),hx(t.ts+t.qty)].map(function(n){return('0000'+n.toString(16).toUpperCase()).slice(-4)}).join('-');
+function rw(a,b){return'<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #e5e9f0"><span style="color:#64748b">'+a+'</span><b>'+esc(b)+'</b></div>'}
+$('rcb').innerHTML='<div style="background:#fff;color:#0a0e1a;border-radius:12px;overflow:hidden;border:1px solid #ccd3df"><div style="background:#0a0e1a;padding:16px;display:flex;justify-content:space-between;align-items:center"><div class="pf" style="font-size:22px;font-weight:800;color:#fff">Sky<span style="color:#e8b422">Brothers</span></div><div style="text-align:right"><div style="color:#e8b422;font-weight:700;font-size:13px">OFFICIAL RECEIPT</div><div style="color:#fff;font-size:11px">'+esc(t.rid)+'</div></div></div><div style="height:3px;background:#c8960c"></div><div style="padding:16px;font-size:13px"><div style="display:inline-block;background:#10b981;color:#fff;font-weight:700;font-size:11px;padding:3px 12px;border-radius:6px;margin-bottom:8px">PAID</div>'+rw('Customer',U.name)+rw('Mobile / Account',U.phone)+rw('Country',c[1])+rw('Date & Time',t.ts)+rw('Type',TL[t.type]||t.type)+rw('Payment',t.pay||'-')+rw('Item',itName(t))+rw('Quantity',qtS(t))+rw('Unit price','$'+up.toFixed(up<1?4:2))+rw('Subtotal','$'+(t.usd||0).toFixed(2))+rw(st?'Commission (0.1%)':'Platform fee','$'+fee.toFixed(2))+'<div style="display:flex;justify-content:space-between;background:#c8960c;padding:10px 12px;border-radius:8px;margin-top:10px;font-weight:800"><span>TOTAL PAID</span><span>$'+tot.toFixed(2)+' USD</span></div><div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px"><div style="font-size:11px;color:#64748b">Verification code<br><b style="color:#0a0e1a;font-size:13px">'+cd+'</b><br>skybrothers.global/verify</div><div style="border:2px solid #c8960c;color:#c8960c;border-radius:50%;width:78px;height:78px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;font-weight:800;transform:rotate(-12deg)">SKYBROTHERS<br>VERIFIED<br>OFFICIAL SEAL</div></div></div></div><button class="btn" onclick="dlRc()">⬇ Download PDF</button><button class="btn o" onclick="$(\'rmod\').classList.remove(\'on\')">Close</button>';$('rmod').classList.add('on')}
+function rHist(){var L={buy:'Buy',sell:'Sell',wd:'Withdraw',gift:'Gift',xfr:'Transfer','stock-buy':'Stock Buy','stock-sell':'Stock Sell'},K={buy:'#10b981',sell:'#f43f5e',wd:'#3b82f6',gift:'#a070d0',xfr:'#22d3ee','stock-buy':'#10b981','stock-sell':'#f43f5e'};
+  $('hl').innerHTML=U.txns.length?U.txns.map(function(t,ix){var s=t.type.indexOf('stock')==0,n=s?t.sym:{gold:'Gold',silver:'Silver',plat:'Platinum',diam:'Diamond'}[t.asset],q=s?t.qty+' shares':t.qty.toFixed(4)+' '+AS[t.asset].u;return'<div class="card si" style="margin-bottom:10px"><div class="lg" style="background:var(--goldl);font-size:20px">'+(s?'📈':AS[t.asset].i)+'</div><div style="flex:1"><b>'+n+' '+L[t.type]+'</b><div class="mut">'+t.ts+(t.rid?' • '+t.rid:'')+'</div></div><div style="text-align:right"><b style="color:'+K[t.type]+'">'+(['buy','gift','stock-buy'].indexOf(t.type)>=0?'+':'-')+q+'</b><div class="mut">'+(t.usd?'$'+Number(t.usd).toFixed(2):'')+'</div><div style="display:flex;gap:6px;margin-top:6px"><button class="btn sm o" style="margin:0" onclick="prRc('+ix+')">👁 Preview</button><button class="btn sm" style="margin:0" onclick="dlRc('+ix+')">⬇ PDF</button></div></div></div>'}).join(''):'<div class="card mut" style="text-align:center;padding:40px">No transactions yet</div>'}
+// account
+function rAcc(){var c=C[U.country]||C.BD,s=U.settings||{},T=function(k,l,i){return'<div class="row"><span>'+i+' '+l+'</span><button class="tog'+(s[k]?' on':'')+'" onclick="togS(\''+k+'\')"></button></div>'};
+  var bk=Object.keys(C).map(function(k){return'<option value="'+k+'"'+(k==U.country?' selected':'')+'>'+C[k][0]+' '+C[k][1]+'</option>'}).join('');
+  $('acc').innerHTML='<div><div class="dk" style="display:flex;gap:14px;align-items:center"><div class="lg" style="background:var(--gold);color:#0a0e1a;width:56px;height:56px;border-radius:50%;font-size:22px">'+U.name[0].toUpperCase()+'</div><div><b class="pf" style="font-size:18px">'+U.name+'</b><div class="mut">'+U.phone+'</div><div style="color:var(--gold2);font-size:11px">KYC ✓ Verified</div></div></div>'
+  +'<div class="card"><h3>Edit Profile</h3><label>Name</label><input id="epn" value="'+U.name.replace(/"/g,'&quot;')+'"><label>Mobile (cannot change)</label><input value="'+U.phone+'" disabled><label>Country</label><select id="epc">'+bk+'</select><button class="btn" onclick="saveProf()">Update Profile ✓</button></div>'
+  +'<div class="card"><h3>Change PIN</h3><label>Current PIN</label><input id="cp0" type="password" inputmode="numeric" maxlength="4"><label>New PIN</label><input id="cp1" type="password" inputmode="numeric" maxlength="4"><label>Confirm New PIN</label><input id="cp2" type="password" inputmode="numeric" maxlength="4"><div class="err" id="cpe"></div><button class="btn" onclick="chPin()">Change PIN</button></div></div>'
+  +'<div><div class="card"><h3>Security</h3>'+T('bio','Biometric Login','👆')+T('twofa','2-Factor Auth','🔒')+'<h3 style="margin-top:14px">Notifications</h3>'+T('pn','Price Alerts','🔔')+T('tn','Transaction Alerts','💸')+T('pr','Promotions','📢')+'</div>'
+  +'<div class="dk"><h3 style="color:var(--gold2)">KYC Documents ✅</h3><div class="row"><span>Name</span><b>'+U.name+'</b></div><div class="row"><span>Mobile</span><b>'+U.phone+'</b></div><div class="row"><span>Country</span><b>'+c[0]+' '+c[1]+'</b></div><div class="row"><span>NID / Passport</span><b class="up">✓ Verified</b></div><div class="row"><span>Level</span><b>Premium Global</b></div></div>'
+  +'<div class="card"><h3>Bank Accounts</h3><label>Bank / Payment Method</label><select id="bnk">'+['Dutch-Bangla Bank','Islami Bank Bangladesh','BRAC Bank','Sonali Bank','bKash','Nagad','Rocket','State Bank of India','HDFC Bank','Paytm','Emirates NBD','Al Rajhi Bank','HSBC UK','Revolut','Wise','JPMorgan Chase','PayPal','Zelle','Deutsche Bank','Qatar National Bank','National Bank of Kuwait','Stripe','USDT / Crypto'].map(function(b){return'<option>'+b+'</option>'}).join('')+'</select><label>Account Number / ID</label><input id="bacc" value="'+(U.bank?U.bank.account:'')+'"><label>Account Holder Name</label><input id="bh" value="'+(U.bank?U.bank.holder:'')+'"><button class="btn" onclick="saveBank()">Save Account ✓</button></div>'
+  +'<button class="btn o" onclick="go(\'about\')">📄 Terms &amp; About</button><button class="btn" style="background:var(--red);color:#fff" onclick="logout()">🚪 Logout</button></div>'}
+function togS(k){U.settings[k]=U.settings[k]?0:1;sv(U);toast(U.settings[k]?'✓ Enabled':'Disabled');rAcc()}
+function saveProf(){var n=$('epn').value.trim();if(!n)return toast('Enter name');U.name=n;U.country=$('epc').value;sv(U);hdr();toast('✅ Profile updated');rAcc()}
+function chPin(){var e=$('cpe');e.style.display='block';if($('cp0').value!==U.pin)return e.textContent='Current PIN wrong';var a=$('cp1').value;if(a.length!==4||isNaN(a))return e.textContent='New PIN must be 4 digits';if(a!==$('cp2').value)return e.textContent='PINs do not match';U.pin=a;sv(U);toast('✅ PIN changed!');rAcc()}
+function saveBank(){var a=$('bacc').value.trim(),h=$('bh').value.trim();if(!a||!h)return toast('Fill all fields');U.bank={bank:$('bnk').value,account:a,holder:h};sv(U);toast('✅ Bank saved!')}
+// country
+function openCtry(){if(!U)return;$('cl').innerHTML=Object.keys(C).map(function(k){return'<div class="row si" style="cursor:pointer;'+(U.country==k?'color:var(--gold)':'')+'" onclick="selCtry(\''+k+'\')"><span style="font-size:22px">'+C[k][0]+'</span><b style="flex:1;color:inherit">'+C[k][1]+'</b><span class="mut">'+k+' • '+C[k][2]+'</span></div>'}).join('');$('cmod').classList.add('on')}
+function selCtry(k){U.country=k;sv(U);$('cmod').classList.remove('on');hdr();route();toast(C[k][0]+' Switched to '+C[k][1])}
+function hdr(){var c=C[U.country]||C.BD;$('hf').textContent=c[0];$('hc').textContent=U.country;$('hav').textContent=U.name[0].toUpperCase()}
+function boot(){$('auth').classList.remove('on');hdr();if(!location.hash)location.hash='home';route()}
+// init
+$('links').innerHTML=NAV.map(function(n){return'<a data-p="'+n[0]+'" onclick="go(\''+n[0]+'\')">'+n[1]+'</a>'}).join('');
+$('rc').innerHTML=Object.keys(C).slice(0,15).map(function(k){return'<option value="'+k+'">'+C[k][0]+' '+C[k][1]+'</option>'}).join('');
+buildKp();initP();
+var c0=cur();if(c0&&ld()[c0]){U=ld()[c0];boot()}else{$('auth').classList.add('on')}
+</script>
+</body>
+</html>
